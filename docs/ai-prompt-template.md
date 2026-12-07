@@ -45,7 +45,7 @@ Before proposing or writing anything, read:
    - Then write only the minimal clean code to make it pass (**GREEN**).
 4. **ADRs:** Before any significant architectural, algorithmic, or library choice, draft a new ADR in `docs/adr/` in **English** with `Status: Proposed` (never set an ADR to `Accepted`, never contradict an `Accepted` ADR).
 5. **C++ Style:** Keep C++ simple. Private members use `_` prefix (`_x`, `_normal`). No `get` prefix on accessors (`x()`, not `getX()`). `const`-correct. Zero compiler warnings.
-6. **Language & Git:** All code, comments, docs, ADRs, and commit messages must be in **English**. Work on a dedicated feature branch targeting `dev`. Make small atomic commits using Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`).
+6. **Language & Git:** All code, comments, docs, ADRs, and commit messages must be in **English**. Work on a dedicated feature branch targeting `develop`. Make small atomic commits using Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`).
 
 ---
 

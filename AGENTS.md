@@ -35,7 +35,7 @@
 ## Contribution and Workflow Rules
 
 - **Contribution Guide:** Follow all instructions in [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Target Branch:** All pull requests and changes must target the `dev` branch. Only project owners merge `dev` into `main` after validation.
+- **Target Branch:** All pull requests and changes must target the `develop` branch. Only project owners merge `develop` into `main` after validation.
 - **Commit Messages:** Must follow the Conventional Commits specification (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`).
 - **Code of Conduct:** Adhere to [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - **License:** Project is licensed under the MIT License, see [LICENSE](LICENSE).

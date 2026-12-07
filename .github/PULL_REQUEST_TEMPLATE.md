@@ -12,7 +12,7 @@ Provide a summary of the changes proposed in this pull request and the issue it 
 
 ## Checklist
 
-- [ ] My PR targets the **`dev`** branch.
+- [ ] My PR targets the **`develop`** branch.
 - [ ] My commit messages follow the Conventional Commits format (e.g. `feat: ...`, `fix: ...`).
 - [ ] I followed the Test-Driven Development (TDD) cycle and added tests covering my changes.
 - [ ] All tests pass locally via `make test` or `ctest`.

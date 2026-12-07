@@ -213,7 +213,7 @@ Expected values in tests must always be derived from the **maths**, never copied
 ## 7. Contributing, AI Workflow & Governance
 
 Before contributing, please review:
-- **Contributing Guide:** [CONTRIBUTING.md](CONTRIBUTING.md) (branch strategy targeting `dev`, Conventional Commits, TDD workflow, AI guidelines).
+- **Contributing Guide:** [CONTRIBUTING.md](CONTRIBUTING.md) (branch strategy targeting `develop`, Conventional Commits, TDD workflow, AI guidelines).
 - **Agent & Team Rules:** [AGENTS.md](AGENTS.md) and the shared team prompt template in [docs/ai-prompt-template.md](docs/ai-prompt-template.md).
 - **Architecture Decisions:** [docs/adr/](docs/adr/) — read existing ADRs before changing tools, dependencies, or core design.
 - **Code of Conduct:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

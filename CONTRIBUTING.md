@@ -4,8 +4,8 @@ Thank you for your interest in contributing! This document outlines our workflow
 
 ## 1. Branch Strategy and Pull Requests
 
-- **Target Branch:** All pull requests must be submitted against the `dev` branch.
-- **Main Branch:** Only project maintainers merge from `dev` to `main` upon release validation.
+- **Target Branch:** All pull requests must be submitted against the `develop` branch.
+- **Main Branch:** Only project maintainers merge from `develop` to `main` upon release validation.
 - **Commit Messages:** Follow the Conventional Commits specification:
   - `feat: <description>` for new capabilities
   - `fix: <description>` for bug fixes
@@ -40,7 +40,7 @@ All additions and bug fixes must follow the **Red-Green-Refactor** cycle using C
 Our architecture decisions are documented in [docs/adr/](docs/adr/):
 - Consult existing ADRs before introducing new tools, libraries, or altering the build/test setup.
 - Never violate an accepted ADR.
-- To propose a new architectural direction or tool, draft a new ADR with status `Proposed` and open a PR against `dev` for review.
+- To propose a new architectural direction or tool, draft a new ADR with status `Proposed` and open a PR against `develop` for review.
 
 ## 6. Working with AI Assistants
 
