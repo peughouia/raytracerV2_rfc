@@ -4,7 +4,7 @@
 To accept contributions safely, automated CI is required to build the project and execute test suites on every pull request. We considered alternatives such as GitLab CI, CircleCI, or running GitHub Actions directly on native virtual runner matrices (Ubuntu/Windows/macOS) without containers.
 
 ## Decision
-We will use GitHub Actions executing our existing Dev Container configuration via the Dev Container CLI / GitHub Action. Every pull request targeting the `dev` branch will build the project and run `make test` (CTest with Catch2) within the exact same Ubuntu 24.04 environment used for local development.
+We will use GitHub Actions executing our existing Dev Container configuration via the Dev Container CLI / GitHub Action. Every pull request targeting the `develop` branch will build the project and run `make test` (CTest with Catch2) within the exact same Ubuntu 24.04 environment used for local development.
 
 ## Status
 Proposed
