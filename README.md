@@ -72,7 +72,7 @@ raytracer/
 ### Step 0: Clone the Repository
 
 ```bash
-git clone https://github.com/peughouia/raytracer.git
+git clone https://github.com/peughouia/raytracerV2_rfc.git
 cd raytracer
 ```
 
