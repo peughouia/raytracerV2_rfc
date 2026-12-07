@@ -1,0 +1,88 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables & debug symbols
+*.exe
+*.out
+*.app
+*.pdb
+*.ilk
+vgcore.*
+
+# CMake build directories
+build/
+build-*/
+cmake-build-*/
+bin/
+lib/
+out/
+Testing/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+!/Makefile
+*.cmake
+!CMakeLists.txt
+!cmake/*.cmake
+
+# CMakePresets user file
+CMakeUserPresets.json
+
+# IDE, language servers & OS files
+.idea/
+.cache/
+*.swp
+*~
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# VSCode (keep configuration, ignore user state/caches)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/c_cpp_properties.json
+
+# Zed
+.zed/
+
+# Rendered outputs / PPM / images (allow documentation assets under docs/)
+*.ppm
+*.png
+*.jpg
+*.jpeg
+*.bmp
+!docs/**/*.png
+!docs/**/*.jpg
+!docs/**/*.jpeg
+
+reminder.md
