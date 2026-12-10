@@ -28,9 +28,10 @@ TEST_CASE("PngSaver saves image as PNG", "[output][png_saver]") {
     REQUIRE(height == 2);
     REQUIRE(pixels.size() == 12);
 
+    // RFC part 02, section 2.3: 0.5 * 255 = 127.5, truncated to 127.
     std::vector<int> expected = {
         0, 0, 0,
-        255, 128, 0,
+        255, 127, 0,
         0, 0, 0,
         0, 0, 0
     };

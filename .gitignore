@@ -6,6 +6,8 @@
 *.lo
 *.o
 *.obj
+# ...except 3D models in OBJ format, used by scene files
+!scenes/**/*.obj
 
 # Precompiled Headers
 *.gch

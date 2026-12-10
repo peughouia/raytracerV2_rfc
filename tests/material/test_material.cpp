@@ -34,3 +34,15 @@ TEST_CASE("Material shade", "[material]") {
         requireColoursEqual(material.shade(normal, Vector(0, 0, 1)), Colour(0, 0, 0));
     }
 }
+
+TEST_CASE("Material reflectivity", "[material]") {
+    SECTION("not given: 0, not polished at all") {
+        Material material(Colour(1, 0.5, 0));
+        REQUIRE(material.reflectivity() == 0.0);
+    }
+
+    SECTION("set-1 mirror ball: 0.6") {
+        Material material(Colour(0.1, 0.4, 0.45), 0.6);
+        REQUIRE(material.reflectivity() == 0.6);
+    }
+}

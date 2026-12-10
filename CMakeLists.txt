@@ -56,6 +56,20 @@ target_include_directories(stb SYSTEM INTERFACE
     ${stb_SOURCE_DIR}
 )
 
+# nlohmann/json: reads scene files (see docs/adr/0012-read-scene-files-nlohmann-json.md)
+FetchContent_Declare(
+    nlohmann_json
+    URL      https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+    URL_HASH SHA256=d6c65aca6b1ed68e7a182f4757257b107ae403032760ed6ef121c9d55e81757d
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(nlohmann_json)
+
+add_library(json_headers INTERFACE)
+target_include_directories(json_headers SYSTEM INTERFACE
+    ${nlohmann_json_SOURCE_DIR}/include
+)
+
 # ==============================================================================
 # Raytracer Core Library
 # ==============================================================================
@@ -68,6 +82,8 @@ add_library(raytracer_core
     src/math/vector.cpp
     src/colour/colour.h
     src/colour/colour.cpp
+    src/colour/to_byte.h
+    src/colour/to_byte.cpp
     src/ray/ray.h
     src/ray/ray.cpp
     src/geometry/sphere.h
@@ -92,6 +108,14 @@ add_library(raytracer_core
     src/light/light.cpp
     src/scene/scene.h
     src/scene/scene.cpp
+    src/scene/scene_loader.h
+    src/scene/scene_loader.cpp
+    src/scene/scene_fields.h
+    src/scene/scene_fields.cpp
+    src/model/obj_loader.h
+    src/model/obj_loader.cpp
+    src/model/mesh.h
+    src/model/mesh.cpp
     src/output/image_saver.h
     src/output/png_saver.h
     src/output/png_saver.cpp
@@ -104,6 +128,7 @@ target_link_libraries(raytracer_core PUBLIC
 PRIVATE
     lodepng
     stb
+    json_headers
 )
 
 target_include_directories(raytracer_core PUBLIC
@@ -148,6 +173,7 @@ if(BUILD_TESTING)
         tests/test_helpers.cpp
         tests/math/test_vector.cpp
         tests/colour/test_colour.cpp
+        tests/colour/test_to_byte.cpp
         tests/ray/test_ray.cpp
         tests/geometry/test_sphere.cpp
         tests/geometry/test_plane.cpp
@@ -161,10 +187,18 @@ if(BUILD_TESTING)
         tests/material/test_lambert_shader.cpp
         tests/light/test_light.cpp
         tests/scene/test_scene.cpp
+        tests/scene/test_scene_loader.cpp
+        tests/model/test_obj_loader.cpp
+        tests/model/test_mesh.cpp
     )
 
     target_include_directories(raytracer_tests PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/tests
+    )
+
+    # Where the scene files used by end-to-end tests live
+    target_compile_definitions(raytracer_tests PRIVATE
+        SCENES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/scenes"
     )
 
     target_link_libraries(raytracer_tests PRIVATE

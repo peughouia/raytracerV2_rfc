@@ -55,3 +55,15 @@ TEST_CASE("Scene nearest hit", "[scene]") {
         REQUIRE_FALSE(hit.has_value());
     }
 }
+
+TEST_CASE("Scene background", "[scene]") {
+    SECTION("no background given: black, as before") {
+        Scene scene(Vector(0, 0, -1));
+        requireColoursEqual(scene.background(), Colour(0, 0, 0));
+    }
+
+    SECTION("set-1 sky (0.45, 0.62, 0.85) is kept exactly") {
+        Scene scene(Vector(0, 0, -1), Colour(0.45, 0.62, 0.85));
+        requireColoursEqual(scene.background(), Colour(0.45, 0.62, 0.85));
+    }
+}
