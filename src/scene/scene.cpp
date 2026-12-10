@@ -2,11 +2,15 @@
 
 using math::Vector;
 
-Scene::Scene(const Vector& toLight)
-    : _toLight(toLight.normalised()) {}
+Scene::Scene(const Vector& toLight, const Colour& background)
+    : _toLight(toLight.normalised()), _background(background) {}
 
 const Vector& Scene::toLight() const {
     return _toLight;
+}
+
+const Colour& Scene::background() const {
+    return _background;
 }
 
 void Scene::add(std::unique_ptr<Shape> shape) {
