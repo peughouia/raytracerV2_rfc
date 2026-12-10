@@ -94,6 +94,10 @@ add_library(raytracer_core
     src/light/light.cpp
     src/scene/scene.h
     src/scene/scene.cpp
+    src/model/obj_loader.h
+    src/model/obj_loader.cpp
+    src/model/mesh.h
+    src/model/mesh.cpp
     src/output/image_saver.h
     src/output/png_saver.h
     src/output/png_saver.cpp
@@ -164,6 +168,8 @@ if(BUILD_TESTING)
         tests/material/test_lambert_shader.cpp
         tests/light/test_light.cpp
         tests/scene/test_scene.cpp
+        tests/model/test_obj_loader.cpp
+        tests/model/test_mesh.cpp
     )
 
     target_include_directories(raytracer_tests PRIVATE
