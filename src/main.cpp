@@ -1,39 +1,30 @@
+#include <exception>
 #include <iostream>
-#include <memory>
 #include <string>
-#include "math/vector.h"
-#include "colour/colour.h"
-// #include "geometry/sphere.h"
-#include "geometry/plane.h"
-#include "geometry/triangle.h"
-#include "scene/scene.h"
-#include "render/camera.h"
 #include "image/image.h"
-#include "output/jpeg_saver.h"
-#include "material/material.h"
+#include "output/png_saver.h"
+#include "scene/scene_loader.h"
 
-using math::Vector;
+// Renders a scene file (RFC part 01) to a PNG.
+// usage: raytracer <scene.json> [output.png]
+int main(int argc, char* argv[]) {
+    if (argc < 2 || argc > 3) {
+        std::cerr << "usage: raytracer <scene.json> [output.png]\n";
+        return 2;
+    }
+    const std::string scenePath = argv[1];
+    const std::string outputPath = argc == 3 ? argv[2] : "image.png";
 
-int main() {
-    Camera camera(Vector(0, 0, -1), Vector(0, 0, 0), 2.0);
+    try {
+        LoadedScene loaded = SceneLoader::loadFile(scenePath, std::cerr);
+        Image image = loaded.camera.render(loaded.scene, loaded.width, loaded.height);
+        PngSaver saver;
+        saver.save(image, outputPath);
+    } catch (const std::exception& error) {
+        std::cerr << error.what() << "\n";
+        return 1;
+    }
 
-    Scene scene(Vector(-1, 1, -1));
-    // scene.add(std::make_unique<Sphere>(Vector(-2.5, -2.0, 9.0), 3.0, Material(Colour(1, 0, 0))));
-    scene.add(std::make_unique<Plane>(Vector(0, -5, 0), Vector(0, 1, 0), Material(Colour(0.8, 0.8, 0.8))));
-    scene.add(std::make_unique<Triangle>(
-        Vector(-4.0, -3.0, 9.0),   
-        Vector(0.0, 4.0, 9.0),     
-        Vector(4.0, -3.0, 9.0),
-        Material(Colour(0.2, 0.5, 1.0))
-    ));
-
-    Image image = camera.render(scene, 400, 300);
-
-    const std::string path = "image.jpg";
-    JpegSaver saver;
-    saver.save(image, path);
-
-    std::cout << path << "\n";
-
+    std::cout << outputPath << "\n";
     return 0;
 }

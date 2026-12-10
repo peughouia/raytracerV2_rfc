@@ -3,7 +3,8 @@
 
 BUILD_DIR ?= build
 BUILD_TYPE ?= Debug
-ARGS ?=
+# The scene to render and the PNG to write (RFC part 01 scene file)
+ARGS ?= scenes/set-1/set.json image.png
 
 .PHONY: all configure build run test clean help
 
