@@ -1,4 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
+#include <cmath>
 #include <memory>
 #include "render/camera.h"
 #include "scene/scene.h"
@@ -79,4 +80,31 @@ TEST_CASE("Camera render image of sphere", "[render][camera]") {
             }
         }
     }
+}
+
+TEST_CASE("Camera looking along +x keeps a level screen", "[render][camera]") {
+    // forward = (1, 0, 0), right = y x forward = (0, 0, -1), up = forward x right = (0, 1, 0).
+    // Screen width 2 over 2 x 1 pixels: pixel size 1, column 0 at x = -0.5, column 1 at x = +0.5.
+    Camera camera(Vector(0, 0, 0), Vector(1, 0, 0), 2.0);
+
+    SECTION("column 0: (1, 0, 0) - 0.5 * (0, 0, -1) = (1, 0, 0.5)") {
+        Ray ray = camera.rayThroughPixel(0, 0, 2, 1);
+        requireVectorsEqual(ray.origin(), Vector(0, 0, 0));
+        requireVectorsEqual(ray.direction(), Vector(1, 0, 0.5));
+    }
+
+    SECTION("column 1: (1, 0, 0) + 0.5 * (0, 0, -1) = (1, 0, -0.5)") {
+        Ray ray = camera.rayThroughPixel(1, 0, 2, 1);
+        requireVectorsEqual(ray.direction(), Vector(1, 0, -0.5));
+    }
+}
+
+TEST_CASE("Camera looking down at 45 degrees: screen up tilts towards +z", "[render][camera]") {
+    // forward = (0, -1, 1) / sqrt 2, right = y x forward = (1, 0, 0),
+    // up = forward x right = (0, 1, 1) / sqrt 2.
+    // Screen width sqrt 2 over 1 x 2 pixels: pixel size sqrt 2, row 0 at y = +sqrt 2 / 2.
+    // Pixel centre = (0, -1, 1) + (sqrt 2 / 2) * (0, 1, 1) / sqrt 2 = (0, -0.5, 1.5).
+    Camera camera(Vector(0, 0, 0), Vector(0, -1, 1), std::sqrt(2.0));
+    Ray ray = camera.rayThroughPixel(0, 0, 1, 2);
+    requireVectorsEqual(ray.direction(), Vector(0, -0.5, 1.5));
 }
