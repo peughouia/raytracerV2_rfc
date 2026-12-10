@@ -1,12 +1,8 @@
 #include "output/png_saver.h"
+#include "colour/to_byte.h"
 #include <lodepng.h>
-#include <cmath>
 #include <stdexcept>
 #include <vector>
-
-static unsigned char toByte(double value) {
-    return static_cast<unsigned char>(std::round(value * 255.0));
-}
 
 void PngSaver::save(const Image& image, const std::string& path) const {
     std::vector<unsigned char> bytes;

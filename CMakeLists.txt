@@ -68,6 +68,8 @@ add_library(raytracer_core
     src/math/vector.cpp
     src/colour/colour.h
     src/colour/colour.cpp
+    src/colour/to_byte.h
+    src/colour/to_byte.cpp
     src/ray/ray.h
     src/ray/ray.cpp
     src/geometry/sphere.h
@@ -148,6 +150,7 @@ if(BUILD_TESTING)
         tests/test_helpers.cpp
         tests/math/test_vector.cpp
         tests/colour/test_colour.cpp
+        tests/colour/test_to_byte.cpp
         tests/ray/test_ray.cpp
         tests/geometry/test_sphere.cpp
         tests/geometry/test_plane.cpp

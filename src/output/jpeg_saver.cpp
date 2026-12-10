@@ -3,15 +3,9 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image_write.h>
 
-#include <algorithm>
-#include <cmath>
+#include "colour/to_byte.h"
 #include <stdexcept>
 #include <vector>
-
-static unsigned char toByte(double value) {
-    double clamped = std::clamp(value, 0.0, 1.0);
-    return static_cast<unsigned char>(std::round(clamped * 255.0));
-}
 
 JpegSaver::JpegSaver(int quality) : _quality(quality) {}
 
