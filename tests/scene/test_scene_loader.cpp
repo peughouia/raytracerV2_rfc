@@ -443,3 +443,74 @@ TEST_CASE("SceneLoader reads the client's set-1 and puts every object where the 
         REQUIRE(warnings.str().empty());
     }
 }
+
+// RFC part 01, "Examples", as published on main (PR #27): the smallest valid scene,
+// with a sphere, a floor and a cube.
+TEST_CASE("SceneLoader reads RFC part 01's published example scene", "[scene][loader][rfc-01]") {
+    TemporaryFolder folder("raytracer_test_rfc01_example");
+    std::ifstream cube(std::string(SCENES_DIR) + "/set-1/models/cube.obj");
+    std::stringstream cubeText;
+    cubeText << cube.rdbuf();
+    folder.write("models/cube.obj", cubeText.str());
+
+    std::string text = R"({
+      "version": "1.0",
+      "image": { "width": 320, "height": 180 },
+      "camera": {
+        "eye": { "x": 0, "y": 0, "z": -1 },
+        "screenCentre": { "x": 0, "y": 0, "z": 0 },
+        "screenWidth": 1
+      },
+      "reflections": 0,
+      "ambient": 0.1,
+      "background": { "r": 0.45, "g": 0.62, "b": 0.85 },
+      "sun": { "direction": { "x": 1, "y": -1.5, "z": 0.8 } },
+      "objects": [
+        {
+          "type": "sphere",
+          "name": "mirror ball",
+          "position": { "x": -2.7, "y": 0, "z": 8 },
+          "radius": 1,
+          "material": { "colour": { "r": 0.1, "g": 0.6, "b": 0.6 }, "reflectivity": 0.8 }
+        },
+        {
+          "type": "plane",
+          "name": "floor",
+          "position": { "x": 0, "y": -1, "z": 8 },
+          "normal": { "x": 0, "y": 1, "z": 0 },
+          "material": { "colour": { "r": 0.5, "g": 0.5, "b": 0.5 }, "reflectivity": 0.3 }
+        },
+        {
+          "type": "mesh",
+          "name": "red cube",
+          "position": { "x": 2, "y": -1, "z": 8 },
+          "obj": "models/cube.obj",
+          "material": { "colour": { "r": 0.8, "g": 0.1, "b": 0.1 }, "reflectivity": 0 }
+        }
+      ]
+    })";
+    folder.write("scene.json", text);
+
+    std::ostringstream warnings;
+    LoadedScene loaded = SceneLoader::loadFile((folder.path() / "scene.json").string(), warnings);
+
+    SECTION("the mirror ball: from (-2.7, 0, -1) along +z, t = 8") {
+        auto hit = loaded.scene.nearestHit(Ray(Vector(-2.7, 0, -1), Vector(0, 0, 1)));
+        REQUIRE(hit.has_value());
+        REQUIRE_THAT(hit->t, WithinAbs(8.0, tolerance));
+        REQUIRE_THAT(hit->material.reflectivity(), WithinAbs(0.8, tolerance));
+    }
+
+    SECTION("the floor: from (0, 0, -1) going down, t = 1") {
+        auto hit = loaded.scene.nearestHit(Ray(Vector(0, 0, -1), Vector(0, -1, 0)));
+        REQUIRE(hit.has_value());
+        REQUIRE_THAT(hit->t, WithinAbs(1.0, tolerance));
+    }
+
+    SECTION("the cube, vertices at +-1 moved to (2, -1, 8): from (2, -0.5, -1) along +z, its face z = 7 at t = 8") {
+        auto hit = loaded.scene.nearestHit(Ray(Vector(2, -0.5, -1), Vector(0, 0, 1)));
+        REQUIRE(hit.has_value());
+        REQUIRE_THAT(hit->t, WithinAbs(8.0, tolerance));
+        requireColoursEqual(hit->material.colour(), Colour(0.8, 0.1, 0.1));
+    }
+}
