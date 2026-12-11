@@ -3,6 +3,7 @@
 #include <cctype>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
@@ -22,12 +23,16 @@ namespace fs = std::filesystem;
 
 namespace {
 
+// Reads the model a mesh names, from its `obj` path as written in the scene.
+// Throws std::runtime_error when the model can't be found or read.
+using ModelReader = std::function<std::vector<TriangleCorners>(const std::string& obj, std::ostream& warnings)>;
+
 // Builds the scene's parts from a parsed scene file. SceneFields reads and checks
 // each value; this class knows what the parts are and how they fit together.
 class SceneBuilder {
 public:
-    SceneBuilder(const fs::path& folder, std::ostream& warnings)
-        : _folder(folder), _warnings(warnings), _fields(warnings) {}
+    SceneBuilder(ModelReader readModel, std::ostream& warnings)
+        : _readModel(std::move(readModel)), _warnings(warnings), _fields(warnings) {}
 
     LoadedScene build(const json& file) {
         SceneFields::requireObject(file, "");
@@ -138,7 +143,7 @@ private:
 
         std::vector<TriangleCorners> corners;
         try {
-            corners = ObjLoader::loadFile((_folder / fs::path(obj)).string(), _warnings);
+            corners = _readModel(obj, _warnings);
         } catch (const std::runtime_error& error) {
             refuseScene(path, error.what());
         }
@@ -166,7 +171,7 @@ private:
         }
     }
 
-    fs::path _folder;
+    ModelReader _readModel;
     std::ostream& _warnings;
     SceneFields _fields;
 };
@@ -175,7 +180,28 @@ private:
 
 LoadedScene SceneLoader::load(const std::string& text, const std::string& folder, std::ostream& warnings) {
     json file = parseSceneText(text);
-    SceneBuilder builder(fs::path(folder), warnings);
+    ModelReader fromFolder = [folder](const std::string& obj, std::ostream& out) {
+        return ObjLoader::loadFile((fs::path(folder) / fs::path(obj)).string(), out);
+    };
+    SceneBuilder builder(fromFolder, warnings);
+    return builder.build(file);
+}
+
+LoadedScene SceneLoader::loadWithSentFiles(const std::string& text, const SentFiles& files, std::ostream& warnings) {
+    json file = parseSceneText(text);
+    ModelReader fromSentFiles = [&files](const std::string& obj, std::ostream& out) {
+        auto sent = files.find(obj);
+        if (sent == files.end()) {
+            throw std::runtime_error("the model " + obj + " was not sent with the scene");
+        }
+        std::istringstream model(sent->second);
+        try {
+            return ObjLoader::load(model, out);
+        } catch (const std::runtime_error& error) {
+            throw std::runtime_error(obj + ": " + error.what());
+        }
+    };
+    SceneBuilder builder(fromSentFiles, warnings);
     return builder.build(file);
 }
 

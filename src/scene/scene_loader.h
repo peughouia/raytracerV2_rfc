@@ -1,5 +1,6 @@
 #pragma once
 
+#include <map>
 #include <ostream>
 #include <string>
 #include "render/camera.h"
@@ -15,6 +16,10 @@ struct LoadedScene {
     Scene scene;      // background, sun (as toLight, normalised) and every object
 };
 
+// The OBJ files a controller sends with a scene (RFC part 04): each path, exactly as the
+// scene's `obj` field writes it, and the file's bytes.
+using SentFiles = std::map<std::string, std::string>;
+
 // Reads a scene file as RFC part 01 defines it.
 // A file it must refuse throws std::runtime_error, whose message names the field and why:
 // the controller then does not start the render.
@@ -26,4 +31,8 @@ public:
 
     // The scene file's text; models are found from `folder`.
     static LoadedScene load(const std::string& text, const std::string& folder, std::ostream& warnings);
+
+    // A worker's side of RFC part 04: the scene's text and the OBJ files sent with it.
+    // Models come only from `files`, matched by their exact path: the disk is never read.
+    static LoadedScene loadWithSentFiles(const std::string& text, const SentFiles& files, std::ostream& warnings);
 };
